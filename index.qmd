@@ -1,0 +1,234 @@
+---
+title: "European Medicines Authorization Patterns"
+author: "Rayan Grira" 
+format:
+  html:
+    code-fold: true
+    toc: true
+    bibliography: reference.bib
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(lubridate)
+library(broom)
+library(performance)
+library(pROC)
+library(gt)
+
+drugs <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-03-14/drugs.csv"
+)
+
+human <- drugs |>
+  filter(category == "human") |>
+  mutate(auth_year = year(marketing_authorisation_date))
+
+model_data <- human |>
+  filter(!is.na(auth_year)) |>
+  mutate(orphan = as.integer(orphan_medicine),
+         year_c = auth_year - 2010)
+
+n_human   <- nrow(human)
+n_model   <- nrow(model_data)
+n_orphan  <- sum(model_data$orphan)
+n_dropped <- n_human - n_model
+```
+
+## Introduction
+
+Orphan medicines are treatments intended for rare diseases. Because each rare condition affects few patients, developing these treatments is often harder and less commercially attractive than developing treatments for common conditions. Regulators in Europe and elsewhere therefore have specific designations and incentives for them. Understanding how orphan medicines appear among authorized products, and whether they follow particular regulatory routes, can show how the approval system handles rare-disease treatments.
+
+This paper uses the European Medicines Agency (EMA) human-medicine records distributed by TidyTuesday on 14 March 2023. It asks two questions. First, how has the probability that an authorized medicine is an orphan medicine changed with authorization year? Second, is orphan designation associated with regulatory pathway features, namely conditional approval, exceptional circumstances, accelerated assessment, and additional monitoring? I answer both with logistic regression, comparing a sequence of nested models and checking the final model's fit with diagnostics.
+
+The results describe associations in this dataset. They do not show that any pathway causes a medicine to be orphan-designated.
+
+## Methods
+
+The data are the European Drug Development dataset from TidyTuesday (14 March 2023) [@tidytuesday2023], which is derived from European Medicines Agency (EMA) public assessment report records. The EMA is the original source of the data.
+
+### Data
+
+I limited the analysis to human medicines, which gave 1,706 records. I removed 56 records with no authorization date, leaving 1,650 records, of which 146 were orphan medicines (@tbl-desc).
+
+### Variables
+
+The outcome is `orphan`, a binary indicator of whether the medicine has orphan designation. The main predictor is authorization year, centered at 2010 (`year_c`) so that the intercept refers to a medicine authorized in 2010. I also included a squared year term to allow the trend to curve. The other predictors are four binary indicators: conditional approval, exceptional circumstances, accelerated assessment, and additional monitoring.
+
+I did not include generic or biosimilar status because these variables caused complete separation, which prevents stable estimation. I did not include therapeutic area because of missing values and inconsistent categories.
+
+### Models and comparison
+
+I fitted six nested logistic regression models, M0 to M5, ranging from an intercept-only model to a model with year, year², the three pathway indicators, and additional monitoring (@tbl-compare). I compared them using deviance, AIC, and BIC, and tested each nested step with likelihood-ratio tests (@tbl-lrt). I selected M5 because it had the lowest AIC and the lowest BIC, and each added term improved fit significantly. Coefficients are reported as odds ratios with 95% confidence intervals (@tbl-params).
+
+### Diagnostics
+
+I checked the final model using the area under the ROC curve (AUC), a comparison of predicted and observed orphan rates across deciles of fitted probability, Cook's distance for influential observations, and variance inflation factors (VIFs) for collinearity. The AUC is computed on the same data used to fit the model.
+
+### Software
+
+The analysis was done in R and rendered with Quarto. The data are read directly from the TidyTuesday GitHub repository, so the paper can be reproduced from a fresh session.
+
+## Results
+
+```{r}
+#| label: tbl-desc
+#| tbl-cap: "Descriptive statistics for the analysis sample"
+
+model_data |>
+  summarise(
+    Medicines = n(),
+    `Orphan medicines` = sum(orphan),
+    `Orphan (%)` = round(100 * mean(orphan), 1),
+    `Earliest year` = min(auth_year),
+    `Latest year` = max(auth_year),
+    `Median year` = median(auth_year)
+  ) |>
+  gt()
+```
+
+```{r}
+#| label: models
+
+m0 <- glm(orphan ~ 1, data = model_data, family = binomial)
+m1 <- glm(orphan ~ year_c, data = model_data, family = binomial)
+m2 <- glm(orphan ~ year_c + I(year_c^2), data = model_data, family = binomial)
+m3 <- glm(orphan ~ year_c + conditional_approval + exceptional_circumstances +
+            accelerated_assessment, data = model_data, family = binomial)
+m4 <- update(m3, . ~ . + additional_monitoring)
+m5 <- update(m4, . ~ . + I(year_c^2))
+```
+
+```{r}
+#| label: tbl-compare
+#| tbl-cap: "Model comparison"
+
+mods <- list(
+  "M0: Intercept only" = m0,
+  "M1: Year" = m1,
+  "M2: Year + Year²" = m2,
+  "M3: Year + pathway flags" = m3,
+  "M4: M3 + additional monitoring" = m4,
+  "M5: M4 + Year²" = m5
+)
+
+tibble(
+  Model = names(mods),
+  Parameters = map_int(mods, ~ length(coef(.x))),
+  Deviance = map_dbl(mods, deviance),
+  AIC = map_dbl(mods, AIC),
+  BIC = map_dbl(mods, BIC)
+) |>
+  gt() |>
+  fmt_number(columns = c(Deviance, AIC, BIC), decimals = 1)
+```
+
+```{r}
+#| label: tbl-lrt
+#| tbl-cap: "Likelihood-ratio tests for nested models"
+
+lrt <- bind_rows(
+  tidy(anova(m1, m2, test = "Chisq")) |> slice(2) |> mutate(Comparison = "M1 vs M2"),
+  tidy(anova(m1, m3, test = "Chisq")) |> slice(2) |> mutate(Comparison = "M1 vs M3"),
+  tidy(anova(m3, m4, test = "Chisq")) |> slice(2) |> mutate(Comparison = "M3 vs M4"),
+  tidy(anova(m4, m5, test = "Chisq")) |> slice(2) |> mutate(Comparison = "M4 vs M5")
+) |>
+  select(Comparison, df, deviance, p.value)
+
+lrt |> gt() |> fmt_number(columns = deviance, decimals = 1) |>
+  fmt_scientific(columns = p.value, decimals = 2)
+```
+
+```{r}
+#| label: tbl-params
+#| tbl-cap: "Odds ratios from the final model (M5)"
+
+tidy(m5, exponentiate = TRUE, conf.int = TRUE) |>
+  select(term, estimate, conf.low, conf.high, p.value) |>
+  gt() |>
+  fmt_number(columns = c(estimate, conf.low, conf.high), decimals = 2) |>
+  fmt_scientific(columns = p.value, decimals = 2)
+```
+
+```{r}
+#| label: diagnostics
+auc_m5 <- as.numeric(auc(roc(model_data$orphan, fitted(m5), quiet = TRUE)))
+max_cook <- max(cooks.distance(m5))
+vif_m5 <- check_collinearity(m5)
+```
+
+```{r}
+#| label: tbl-calib
+#| tbl-cap: "Predicted and observed orphan rates by decile of fitted probability"
+model_data |>
+  mutate(p = fitted(m5), bin = ntile(p, 10)) |>
+  group_by(bin) |>
+  summarise(Predicted = mean(p), Observed = mean(orphan)) |>
+  gt() |>
+  fmt_number(columns = c(Predicted, Observed), decimals = 3)
+```
+
+```{r}
+#| label: tbl-vif
+#| tbl-cap: "Variance inflation factors for the final model"
+as.data.frame(vif_m5) |>
+  select(Term, VIF) |>
+  gt() |>
+  fmt_number(columns = VIF, decimals = 1)
+```
+
+```{r}
+#| label: numbers
+#| include: false
+
+or_tbl <- tidy(m5, exponentiate = TRUE, conf.int = TRUE) |>
+  mutate(across(c(estimate, conf.low, conf.high), ~ round(.x, 1)))
+get_or <- function(term) {
+  r <- or_tbl |> filter(term == !!term)
+  sprintf("%.1f (95%% CI %.1f to %.1f)", r$estimate, r$conf.low, r$conf.high)
+}
+peak_year <- round(2010 - coef(m5)["year_c"] / (2 * coef(m5)["I(year_c^2)"]))
+```
+
+The final model included authorization year, its square, the three pathway indicators, and additional monitoring (@tbl-compare, @tbl-lrt). Adding the squared year term improved fit over the linear specification (@tbl-lrt). Accelerated assessment (OR `r get_or("accelerated_assessmentTRUE")`), exceptional circumstances (OR `r get_or("exceptional_circumstancesTRUE")`), and conditional approval (OR `r get_or("conditional_approvalTRUE")`) were each associated with higher odds of orphan designation, as was additional monitoring (OR `r get_or("additional_monitoringTRUE")`) (@tbl-params). The model-implied probability rose over time, with the quadratic term placing its peak around `r peak_year`, although the pattern after the peak is uncertain (@fig-pred).
+
+Diagnostics were acceptable. In-sample discrimination was good (AUC = `r round(auc_m5, 2)`), and predicted and observed rates were broadly close across deciles (@tbl-calib). The largest Cook's distance was `r round(max_cook, 3)`, so no single observation was unduly influential. Year and year² were correlated, as expected for a quadratic term (@tbl-vif).
+
+```{r}
+#| label: fig-pred
+#| fig-cap: "Predicted probability of orphan designation by authorization year"
+
+newd <- expand_grid(
+  year_c = seq(-15, 13, by = 1),
+  conditional_approval = FALSE,
+  exceptional_circumstances = FALSE,
+  accelerated_assessment = FALSE,
+  additional_monitoring = c(FALSE, TRUE)
+)
+pr <- predict(m5, newdata = newd, type = "link", se.fit = TRUE)
+newd <- newd |>
+  mutate(year = 2010 + year_c, eta = pr$fit, se = pr$se.fit,
+         p = plogis(eta), lo = plogis(eta - 1.96 * se), hi = plogis(eta + 1.96 * se),
+         monitoring = if_else(additional_monitoring,
+                              "Additional monitoring", "No additional monitoring"))
+
+ggplot(newd, aes(year, p, colour = monitoring, fill = monitoring)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.2, colour = NA) +
+  geom_line(linewidth = 1) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(x = "Authorization year", y = "Predicted probability of orphan designation",
+       colour = NULL, fill = NULL,
+       caption = "Pathway flags held at FALSE. Bands show 95% confidence intervals.") +
+  theme_minimal()
+```
+
+## Discussion
+
+This analysis asked whether orphan designation among EMA-authorized human medicines changed over time and whether it was associated with regulatory pathway. Orphan designation was more common for medicines authorized through accelerated assessment, exceptional circumstances, or conditional approval, and for medicines under additional monitoring (@tbl-params). The quadratic year term fit better than a linear trend (@tbl-lrt). It placed the model-implied peak around `r peak_year`, but the pattern after that peak is uncertain and should not be read as a firm decline (@fig-pred).
+
+It is important to note that these results are associations, not causal effects. The pathway indicators may reflect features of the products themselves, such as rare conditions with limited evidence. They are unlikely to be independent drivers of orphan status. The confidence intervals for several odds ratios are wide, especially for the less common pathways, so the size of each association is not precise.
+
+There are several limitations that apply. The data cover only EMA human-medicine records, so the findings may not generalize to other regulators. Generic and biosimilar status were left out of the model because of complete separation, and therapeutic area was left out because of missing values. Omitting these variables could leave confounding unaccounted for. Year and year² were correlated (VIFs near 9), which is expected for a quadratic term and makes their individual coefficients harder to interpret than the fitted curve. Finally, the model discriminated well (AUC = `r round(auc_m5, 2)`), but that was measured on the same data used to fit it, so it is likely optimistic. Future work could add therapeutic area after cleaning it and validate the model on held-out records.
