@@ -48,7 +48,7 @@ The results describe associations in this dataset. They do not show that any pat
 
 ## Methods
 
-The data are the European Drug Development dataset from TidyTuesday (14 March 2023) [@tidytuesday2023], which is derived from European Medicines Agency (EMA) public assessment report records. The EMA is the original source of the data.
+The data are the European Drug Development dataset from TidyTuesday (14 March 2023) [@tidytuesday2023], which is derived from European Medicines Agency (EMA) public assessment report records. The EMA is the original source of the data. The data is publicly available and does not contain any confidential information.
 
 ### Data
 
@@ -88,6 +88,50 @@ model_data |>
     `Median year` = median(auth_year)
   ) |>
   gt()
+```
+
+@tbl-pathways shows how often each pathway feature occurred, overall and
+separately for orphan and non-orphan medicines.
+
+```{r}
+#| label: tbl-pathways
+#| tbl-cap: "Regulatory pathway features by orphan status"
+
+n_orphan <- sum(model_data$orphan == 1)
+n_other  <- sum(model_data$orphan == 0)
+
+model_data |>
+  select(orphan, conditional_approval, exceptional_circumstances,
+         accelerated_assessment, additional_monitoring) |>
+  pivot_longer(-orphan, names_to = "Feature", values_to = "flag") |>
+  mutate(flag = as.logical(flag), orphan = orphan == 1) |>
+  group_by(Feature) |>
+  summarise(
+    all_n   = sum(flag),
+    all_pct = 100 * mean(flag),
+    orph_n   = sum(flag & orphan),
+    orph_pct = 100 * sum(flag & orphan) / sum(orphan),
+    non_n   = sum(flag & !orphan),
+    non_pct = 100 * sum(flag & !orphan) / sum(!orphan),
+    rate    = 100 * mean(orphan[flag])
+  ) |>
+  mutate(
+    Feature = recode(Feature,
+      conditional_approval      = "Conditional approval",
+      exceptional_circumstances = "Exceptional circumstances",
+      accelerated_assessment    = "Accelerated assessment",
+      additional_monitoring     = "Additional monitoring"),
+    `All medicines` = sprintf("%d (%.1f%%)", all_n, all_pct),
+    `Orphan`        = sprintf("%d (%.1f%%)", orph_n, orph_pct),
+    `Non-orphan`    = sprintf("%d (%.1f%%)", non_n, non_pct),
+    `% of flagged medicines that are orphan` = round(rate, 1)
+  ) |>
+  select(Feature, `All medicines`, Orphan, `Non-orphan`,
+         `% of flagged medicines that are orphan`) |>
+  gt() |>
+  tab_source_note(sprintf(
+    "n = %d medicines (%d orphan, %d non-orphan). Cells show n (column %%).",
+    nrow(model_data), n_orphan, n_other))
 ```
 
 ```{r}
