@@ -235,7 +235,7 @@ window.Quarto = {
 </section>
 <section id="methods" class="level2">
 <h2 class="anchored" data-anchor-id="methods">Methods</h2>
-<p>The data are the European Drug Development dataset from TidyTuesday (14 March 2023) <span class="citation" data-cites="tidytuesday2023">(<a href="#ref-tidytuesday2023" role="doc-biblioref">R for Data Science Online Learning Community 2023</a>)</span>, which is derived from European Medicines Agency (EMA) public assessment report records. The EMA is the original source of the data.</p>
+<p>The data are the European Drug Development dataset from TidyTuesday (14 March 2023) <span class="citation" data-cites="tidytuesday2023">(<a href="#ref-tidytuesday2023" role="doc-biblioref">R for Data Science Online Learning Community 2023</a>)</span>, which is derived from European Medicines Agency (EMA) public assessment report records. The EMA is the original source of the data. The data is publicly available and does not contain any confidential information.</p>
 <section id="data" class="level3">
 <h3 class="anchored" data-anchor-id="data">Data</h3>
 <p>I limited the analysis to human medicines, which gave 1,706 records. I removed 56 records with no authorization date, leaving 1,650 records, of which 146 were orphan medicines (<a href="#tbl-desc" class="quarto-xref">Table&nbsp;1</a>).</p>
@@ -247,7 +247,7 @@ window.Quarto = {
 </section>
 <section id="models-and-comparison" class="level3">
 <h3 class="anchored" data-anchor-id="models-and-comparison">Models and comparison</h3>
-<p>I fitted six nested logistic regression models, M0 to M5, ranging from an intercept-only model to a model with year, year², the three pathway indicators, and additional monitoring (<a href="#tbl-compare" class="quarto-xref">Table&nbsp;2</a>). I compared them using deviance, AIC, and BIC, and tested each nested step with likelihood-ratio tests (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;3</a>). I selected M5 because it had the lowest AIC and the lowest BIC, and each added term improved fit significantly. Coefficients are reported as odds ratios with 95% confidence intervals (<a href="#tbl-params" class="quarto-xref">Table&nbsp;4</a>).</p>
+<p>I fitted six nested logistic regression models, M0 to M5, ranging from an intercept-only model to a model with year, year², the three pathway indicators, and additional monitoring (<a href="#tbl-compare" class="quarto-xref">Table&nbsp;3</a>). I compared them using deviance, AIC, and BIC, and tested each nested step with likelihood-ratio tests (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;4</a>). I selected M5 because it had the lowest AIC and the lowest BIC, and each added term improved fit significantly. Coefficients are reported as odds ratios with 95% confidence intervals (<a href="#tbl-params" class="quarto-xref">Table&nbsp;5</a>).</p>
 </section>
 <section id="diagnostics" class="level3">
 <h3 class="anchored" data-anchor-id="diagnostics">Diagnostics</h3>
@@ -281,23 +281,23 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
 </figcaption>
 <div aria-describedby="tbl-desc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="zqqnudxakk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zqqnudxakk table {
+<div id="pfjwldstqh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pfjwldstqh table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zqqnudxakk thead, #zqqnudxakk tbody, #zqqnudxakk tfoot, #zqqnudxakk tr, #zqqnudxakk td, #zqqnudxakk th {
+#pfjwldstqh thead, #pfjwldstqh tbody, #pfjwldstqh tfoot, #pfjwldstqh tr, #pfjwldstqh td, #pfjwldstqh th {
   border-style: none;
 }
 
-#zqqnudxakk p {
+#pfjwldstqh p {
   margin: 0;
   padding: 0;
 }
 
-#zqqnudxakk .gt_table {
+#pfjwldstqh .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -323,12 +323,12 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-left-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_caption {
+#pfjwldstqh .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zqqnudxakk .gt_title {
+#pfjwldstqh .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -340,7 +340,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-bottom-width: 0;
 }
 
-#zqqnudxakk .gt_subtitle {
+#pfjwldstqh .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -352,7 +352,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-top-width: 0;
 }
 
-#zqqnudxakk .gt_heading {
+#pfjwldstqh .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -364,13 +364,13 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-right-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_bottom_border {
+#pfjwldstqh .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_col_headings {
+#pfjwldstqh .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -385,7 +385,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-right-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_col_heading {
+#pfjwldstqh .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -405,7 +405,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   overflow-x: hidden;
 }
 
-#zqqnudxakk .gt_column_spanner_outer {
+#pfjwldstqh .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -417,15 +417,15 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 4px;
 }
 
-#zqqnudxakk .gt_column_spanner_outer:first-child {
+#pfjwldstqh .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zqqnudxakk .gt_column_spanner_outer:last-child {
+#pfjwldstqh .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zqqnudxakk .gt_column_spanner {
+#pfjwldstqh .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -437,11 +437,11 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   width: 100%;
 }
 
-#zqqnudxakk .gt_spanner_row {
+#pfjwldstqh .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zqqnudxakk .gt_group_heading {
+#pfjwldstqh .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -467,7 +467,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   text-align: left;
 }
 
-#zqqnudxakk .gt_empty_group_heading {
+#pfjwldstqh .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -482,15 +482,15 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   vertical-align: middle;
 }
 
-#zqqnudxakk .gt_from_md > :first-child {
+#pfjwldstqh .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zqqnudxakk .gt_from_md > :last-child {
+#pfjwldstqh .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zqqnudxakk .gt_row {
+#pfjwldstqh .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -509,7 +509,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   overflow-x: hidden;
 }
 
-#zqqnudxakk .gt_stub {
+#pfjwldstqh .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -522,7 +522,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 5px;
 }
 
-#zqqnudxakk .gt_stub_row_group {
+#pfjwldstqh .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -536,15 +536,15 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   vertical-align: top;
 }
 
-#zqqnudxakk .gt_row_group_first td {
+#pfjwldstqh .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zqqnudxakk .gt_row_group_first th {
+#pfjwldstqh .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zqqnudxakk .gt_summary_row {
+#pfjwldstqh .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -554,16 +554,16 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 5px;
 }
 
-#zqqnudxakk .gt_first_summary_row {
+#pfjwldstqh .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_first_summary_row.thick {
+#pfjwldstqh .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zqqnudxakk .gt_last_summary_row {
+#pfjwldstqh .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -573,7 +573,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-bottom-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_grand_summary_row {
+#pfjwldstqh .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -583,7 +583,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 5px;
 }
 
-#zqqnudxakk .gt_first_grand_summary_row {
+#pfjwldstqh .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -593,7 +593,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-top-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_last_grand_summary_row_top {
+#pfjwldstqh .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -603,11 +603,11 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-bottom-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_striped {
+#pfjwldstqh .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zqqnudxakk .gt_table_body {
+#pfjwldstqh .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -616,7 +616,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-bottom-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_footnotes {
+#pfjwldstqh .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -630,7 +630,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-right-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_footnote {
+#pfjwldstqh .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -639,7 +639,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 5px;
 }
 
-#zqqnudxakk .gt_sourcenotes {
+#pfjwldstqh .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -653,7 +653,7 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   border-right-color: #D3D3D3;
 }
 
-#zqqnudxakk .gt_sourcenote {
+#pfjwldstqh .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -661,72 +661,72 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
   padding-right: 5px;
 }
 
-#zqqnudxakk .gt_left {
+#pfjwldstqh .gt_left {
   text-align: left;
 }
 
-#zqqnudxakk .gt_center {
+#pfjwldstqh .gt_center {
   text-align: center;
 }
 
-#zqqnudxakk .gt_right {
+#pfjwldstqh .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zqqnudxakk .gt_font_normal {
+#pfjwldstqh .gt_font_normal {
   font-weight: normal;
 }
 
-#zqqnudxakk .gt_font_bold {
+#pfjwldstqh .gt_font_bold {
   font-weight: bold;
 }
 
-#zqqnudxakk .gt_font_italic {
+#pfjwldstqh .gt_font_italic {
   font-style: italic;
 }
 
-#zqqnudxakk .gt_super {
+#pfjwldstqh .gt_super {
   font-size: 65%;
 }
 
-#zqqnudxakk .gt_footnote_marks {
+#pfjwldstqh .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zqqnudxakk .gt_asterisk {
+#pfjwldstqh .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zqqnudxakk .gt_indent_1 {
+#pfjwldstqh .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zqqnudxakk .gt_indent_2 {
+#pfjwldstqh .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zqqnudxakk .gt_indent_3 {
+#pfjwldstqh .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zqqnudxakk .gt_indent_4 {
+#pfjwldstqh .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zqqnudxakk .gt_indent_5 {
+#pfjwldstqh .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zqqnudxakk .katex-display {
+#pfjwldstqh .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zqqnudxakk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pfjwldstqh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -760,64 +760,70 @@ Table&nbsp;1: Descriptive statistics for the analysis sample
 </figure>
 </div>
 </div>
+<p><a href="#tbl-pathways" class="quarto-xref">Table&nbsp;2</a> shows how often each pathway feature occurred, overall and separately for orphan and non-orphan medicines.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c <span class="sc">+</span> <span class="fu">I</span>(year_c<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c <span class="sc">+</span> conditional_approval <span class="sc">+</span> exceptional_circumstances <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            accelerated_assessment, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> <span class="fu">update</span>(m3, . <span class="sc">~</span> . <span class="sc">+</span> additional_monitoring)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>m5 <span class="ot">&lt;-</span> <span class="fu">update</span>(m4, . <span class="sc">~</span> . <span class="sc">+</span> <span class="fu">I</span>(year_c<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>n_orphan <span class="ot">&lt;-</span> <span class="fu">sum</span>(model_data<span class="sc">$</span>orphan <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n_other  <span class="ot">&lt;-</span> <span class="fu">sum</span>(model_data<span class="sc">$</span>orphan <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>model_data <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(orphan, conditional_approval, exceptional_circumstances,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>         accelerated_assessment, additional_monitoring) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>orphan, <span class="at">names_to =</span> <span class="st">"Feature"</span>, <span class="at">values_to =</span> <span class="st">"flag"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">flag =</span> <span class="fu">as.logical</span>(flag), <span class="at">orphan =</span> orphan <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Feature) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">all_n   =</span> <span class="fu">sum</span>(flag),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">all_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(flag),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">orph_n   =</span> <span class="fu">sum</span>(flag <span class="sc">&amp;</span> orphan),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">orph_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(flag <span class="sc">&amp;</span> orphan) <span class="sc">/</span> <span class="fu">sum</span>(orphan),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">non_n   =</span> <span class="fu">sum</span>(flag <span class="sc">&amp;</span> <span class="sc">!</span>orphan),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">non_pct =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(flag <span class="sc">&amp;</span> <span class="sc">!</span>orphan) <span class="sc">/</span> <span class="fu">sum</span>(<span class="sc">!</span>orphan),</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">rate    =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(orphan[flag])</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">Feature =</span> <span class="fu">recode</span>(Feature,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">conditional_approval      =</span> <span class="st">"Conditional approval"</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">exceptional_circumstances =</span> <span class="st">"Exceptional circumstances"</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">accelerated_assessment    =</span> <span class="st">"Accelerated assessment"</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">additional_monitoring     =</span> <span class="st">"Additional monitoring"</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">All medicines</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, all_n, all_pct),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Orphan</span><span class="st">`</span>        <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, orph_n, orph_pct),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Non-orphan</span><span class="st">`</span>    <span class="ot">=</span> <span class="fu">sprintf</span>(<span class="st">"%d (%.1f%%)"</span>, non_n, non_pct),</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">% of flagged medicines that are orphan</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(rate, <span class="dv">1</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Feature, <span class="st">`</span><span class="at">All medicines</span><span class="st">`</span>, Orphan, <span class="st">`</span><span class="at">Non-orphan</span><span class="st">`</span>,</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>         <span class="st">`</span><span class="at">% of flagged medicines that are orphan</span><span class="st">`</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_source_note</span>(<span class="fu">sprintf</span>(</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"n = %d medicines (%d orphan, %d non-orphan). Cells show n (column %%)."</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nrow</span>(model_data), n_orphan, n_other))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mods <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M0: Intercept only"</span> <span class="ot">=</span> m0,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M1: Year"</span> <span class="ot">=</span> m1,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M2: Year + Year²"</span> <span class="ot">=</span> m2,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M3: Year + pathway flags"</span> <span class="ot">=</span> m3,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M4: M3 + additional monitoring"</span> <span class="ot">=</span> m4,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M5: M4 + Year²"</span> <span class="ot">=</span> m5</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">names</span>(mods),</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Parameters =</span> <span class="fu">map_int</span>(mods, <span class="sc">~</span> <span class="fu">length</span>(<span class="fu">coef</span>(.x))),</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Deviance =</span> <span class="fu">map_dbl</span>(mods, deviance),</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">AIC =</span> <span class="fu">map_dbl</span>(mods, AIC),</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">BIC =</span> <span class="fu">map_dbl</span>(mods, BIC)</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(Deviance, AIC, BIC), <span class="at">decimals =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<div id="tbl-pathways" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Model comparison
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pathways-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Regulatory pathway features by orphan status
 </figcaption>
-<div aria-describedby="tbl-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-pathways-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ygiuygtbfm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ygiuygtbfm table {
+<div id="ywflowaazj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ywflowaazj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ygiuygtbfm thead, #ygiuygtbfm tbody, #ygiuygtbfm tfoot, #ygiuygtbfm tr, #ygiuygtbfm td, #ygiuygtbfm th {
+#ywflowaazj thead, #ywflowaazj tbody, #ywflowaazj tfoot, #ywflowaazj tr, #ywflowaazj td, #ywflowaazj th {
   border-style: none;
 }
 
-#ygiuygtbfm p {
+#ywflowaazj p {
   margin: 0;
   padding: 0;
 }
 
-#ygiuygtbfm .gt_table {
+#ywflowaazj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -843,12 +849,12 @@ Table&nbsp;2: Model comparison
   border-left-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_caption {
+#ywflowaazj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ygiuygtbfm .gt_title {
+#ywflowaazj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -860,7 +866,7 @@ Table&nbsp;2: Model comparison
   border-bottom-width: 0;
 }
 
-#ygiuygtbfm .gt_subtitle {
+#ywflowaazj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -872,7 +878,7 @@ Table&nbsp;2: Model comparison
   border-top-width: 0;
 }
 
-#ygiuygtbfm .gt_heading {
+#ywflowaazj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -884,13 +890,13 @@ Table&nbsp;2: Model comparison
   border-right-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_bottom_border {
+#ywflowaazj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_col_headings {
+#ywflowaazj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -905,7 +911,7 @@ Table&nbsp;2: Model comparison
   border-right-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_col_heading {
+#ywflowaazj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -925,7 +931,7 @@ Table&nbsp;2: Model comparison
   overflow-x: hidden;
 }
 
-#ygiuygtbfm .gt_column_spanner_outer {
+#ywflowaazj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -937,15 +943,15 @@ Table&nbsp;2: Model comparison
   padding-right: 4px;
 }
 
-#ygiuygtbfm .gt_column_spanner_outer:first-child {
+#ywflowaazj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ygiuygtbfm .gt_column_spanner_outer:last-child {
+#ywflowaazj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ygiuygtbfm .gt_column_spanner {
+#ywflowaazj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -957,11 +963,11 @@ Table&nbsp;2: Model comparison
   width: 100%;
 }
 
-#ygiuygtbfm .gt_spanner_row {
+#ywflowaazj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ygiuygtbfm .gt_group_heading {
+#ywflowaazj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -987,7 +993,7 @@ Table&nbsp;2: Model comparison
   text-align: left;
 }
 
-#ygiuygtbfm .gt_empty_group_heading {
+#ywflowaazj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1002,15 +1008,15 @@ Table&nbsp;2: Model comparison
   vertical-align: middle;
 }
 
-#ygiuygtbfm .gt_from_md > :first-child {
+#ywflowaazj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ygiuygtbfm .gt_from_md > :last-child {
+#ywflowaazj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ygiuygtbfm .gt_row {
+#ywflowaazj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1029,7 +1035,7 @@ Table&nbsp;2: Model comparison
   overflow-x: hidden;
 }
 
-#ygiuygtbfm .gt_stub {
+#ywflowaazj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1042,7 +1048,7 @@ Table&nbsp;2: Model comparison
   padding-right: 5px;
 }
 
-#ygiuygtbfm .gt_stub_row_group {
+#ywflowaazj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1056,15 +1062,15 @@ Table&nbsp;2: Model comparison
   vertical-align: top;
 }
 
-#ygiuygtbfm .gt_row_group_first td {
+#ywflowaazj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ygiuygtbfm .gt_row_group_first th {
+#ywflowaazj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ygiuygtbfm .gt_summary_row {
+#ywflowaazj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1074,16 +1080,16 @@ Table&nbsp;2: Model comparison
   padding-right: 5px;
 }
 
-#ygiuygtbfm .gt_first_summary_row {
+#ywflowaazj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_first_summary_row.thick {
+#ywflowaazj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ygiuygtbfm .gt_last_summary_row {
+#ywflowaazj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1093,7 +1099,7 @@ Table&nbsp;2: Model comparison
   border-bottom-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_grand_summary_row {
+#ywflowaazj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1103,7 +1109,7 @@ Table&nbsp;2: Model comparison
   padding-right: 5px;
 }
 
-#ygiuygtbfm .gt_first_grand_summary_row {
+#ywflowaazj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1113,7 +1119,7 @@ Table&nbsp;2: Model comparison
   border-top-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_last_grand_summary_row_top {
+#ywflowaazj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1123,11 +1129,11 @@ Table&nbsp;2: Model comparison
   border-bottom-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_striped {
+#ywflowaazj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ygiuygtbfm .gt_table_body {
+#ywflowaazj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1136,7 +1142,7 @@ Table&nbsp;2: Model comparison
   border-bottom-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_footnotes {
+#ywflowaazj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1150,7 +1156,7 @@ Table&nbsp;2: Model comparison
   border-right-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_footnote {
+#ywflowaazj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1159,7 +1165,7 @@ Table&nbsp;2: Model comparison
   padding-right: 5px;
 }
 
-#ygiuygtbfm .gt_sourcenotes {
+#ywflowaazj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1173,7 +1179,7 @@ Table&nbsp;2: Model comparison
   border-right-color: #D3D3D3;
 }
 
-#ygiuygtbfm .gt_sourcenote {
+#ywflowaazj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1181,72 +1187,616 @@ Table&nbsp;2: Model comparison
   padding-right: 5px;
 }
 
-#ygiuygtbfm .gt_left {
+#ywflowaazj .gt_left {
   text-align: left;
 }
 
-#ygiuygtbfm .gt_center {
+#ywflowaazj .gt_center {
   text-align: center;
 }
 
-#ygiuygtbfm .gt_right {
+#ywflowaazj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ygiuygtbfm .gt_font_normal {
+#ywflowaazj .gt_font_normal {
   font-weight: normal;
 }
 
-#ygiuygtbfm .gt_font_bold {
+#ywflowaazj .gt_font_bold {
   font-weight: bold;
 }
 
-#ygiuygtbfm .gt_font_italic {
+#ywflowaazj .gt_font_italic {
   font-style: italic;
 }
 
-#ygiuygtbfm .gt_super {
+#ywflowaazj .gt_super {
   font-size: 65%;
 }
 
-#ygiuygtbfm .gt_footnote_marks {
+#ywflowaazj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ygiuygtbfm .gt_asterisk {
+#ywflowaazj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ygiuygtbfm .gt_indent_1 {
+#ywflowaazj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ygiuygtbfm .gt_indent_2 {
+#ywflowaazj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ygiuygtbfm .gt_indent_3 {
+#ywflowaazj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ygiuygtbfm .gt_indent_4 {
+#ywflowaazj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ygiuygtbfm .gt_indent_5 {
+#ywflowaazj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ygiuygtbfm .katex-display {
+#ywflowaazj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ygiuygtbfm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ywflowaazj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_col_headings header">
+<th id="Feature" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Feature</th>
+<th id="All-medicines" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">All medicines</th>
+<th id="Orphan" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Orphan</th>
+<th id="Non-orphan" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Non-orphan</th>
+<th id="a%-of-flagged-medicines-that-are-orphan" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">% of flagged medicines that are orphan</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Feature">Accelerated assessment</td>
+<td class="gt_row gt_right" headers="All-medicines">40 (2.4%)</td>
+<td class="gt_row gt_right" headers="Orphan">18 (12.3%)</td>
+<td class="gt_row gt_right" headers="Non-orphan">22 (1.5%)</td>
+<td class="gt_row gt_right" headers="a%-of-flagged-medicines-that-are-orphan">45.0</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Feature">Additional monitoring</td>
+<td class="gt_row gt_right" headers="All-medicines">385 (23.3%)</td>
+<td class="gt_row gt_right" headers="Orphan">100 (68.5%)</td>
+<td class="gt_row gt_right" headers="Non-orphan">285 (18.9%)</td>
+<td class="gt_row gt_right" headers="a%-of-flagged-medicines-that-are-orphan">26.0</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Feature">Conditional approval</td>
+<td class="gt_row gt_right" headers="All-medicines">48 (2.9%)</td>
+<td class="gt_row gt_right" headers="Orphan">26 (17.8%)</td>
+<td class="gt_row gt_right" headers="Non-orphan">22 (1.5%)</td>
+<td class="gt_row gt_right" headers="a%-of-flagged-medicines-that-are-orphan">54.2</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Feature">Exceptional circumstances</td>
+<td class="gt_row gt_right" headers="All-medicines">45 (2.7%)</td>
+<td class="gt_row gt_right" headers="Orphan">20 (13.7%)</td>
+<td class="gt_row gt_right" headers="Non-orphan">25 (1.7%)</td>
+<td class="gt_row gt_right" headers="a%-of-flagged-medicines-that-are-orphan">44.4</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="5" class="gt_sourcenote">n = 1650 medicines (146 orphan, 1504 non-orphan). Cells show n (column %).</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>m0 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c <span class="sc">+</span> <span class="fu">I</span>(year_c<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">glm</span>(orphan <span class="sc">~</span> year_c <span class="sc">+</span> conditional_approval <span class="sc">+</span> exceptional_circumstances <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            accelerated_assessment, <span class="at">data =</span> model_data, <span class="at">family =</span> binomial)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> <span class="fu">update</span>(m3, . <span class="sc">~</span> . <span class="sc">+</span> additional_monitoring)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>m5 <span class="ot">&lt;-</span> <span class="fu">update</span>(m4, . <span class="sc">~</span> . <span class="sc">+</span> <span class="fu">I</span>(year_c<span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mods <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M0: Intercept only"</span> <span class="ot">=</span> m0,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M1: Year"</span> <span class="ot">=</span> m1,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M2: Year + Year²"</span> <span class="ot">=</span> m2,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M3: Year + pathway flags"</span> <span class="ot">=</span> m3,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M4: M3 + additional monitoring"</span> <span class="ot">=</span> m4,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"M5: M4 + Year²"</span> <span class="ot">=</span> m5</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Model =</span> <span class="fu">names</span>(mods),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Parameters =</span> <span class="fu">map_int</span>(mods, <span class="sc">~</span> <span class="fu">length</span>(<span class="fu">coef</span>(.x))),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Deviance =</span> <span class="fu">map_dbl</span>(mods, deviance),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">AIC =</span> <span class="fu">map_dbl</span>(mods, AIC),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">BIC =</span> <span class="fu">map_dbl</span>(mods, BIC)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(Deviance, AIC, BIC), <span class="at">decimals =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-compare" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Model comparison
+</figcaption>
+<div aria-describedby="tbl-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="ehxtzmbnuu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ehxtzmbnuu table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ehxtzmbnuu thead, #ehxtzmbnuu tbody, #ehxtzmbnuu tfoot, #ehxtzmbnuu tr, #ehxtzmbnuu td, #ehxtzmbnuu th {
+  border-style: none;
+}
+
+#ehxtzmbnuu p {
+  margin: 0;
+  padding: 0;
+}
+
+#ehxtzmbnuu .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ehxtzmbnuu .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ehxtzmbnuu .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ehxtzmbnuu .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ehxtzmbnuu .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ehxtzmbnuu .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ehxtzmbnuu .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ehxtzmbnuu .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ehxtzmbnuu .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ehxtzmbnuu .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ehxtzmbnuu .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ehxtzmbnuu .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ehxtzmbnuu .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ehxtzmbnuu .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ehxtzmbnuu .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehxtzmbnuu .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ehxtzmbnuu .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ehxtzmbnuu .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ehxtzmbnuu .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehxtzmbnuu .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ehxtzmbnuu .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehxtzmbnuu .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ehxtzmbnuu .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehxtzmbnuu .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ehxtzmbnuu .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ehxtzmbnuu .gt_left {
+  text-align: left;
+}
+
+#ehxtzmbnuu .gt_center {
+  text-align: center;
+}
+
+#ehxtzmbnuu .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ehxtzmbnuu .gt_font_normal {
+  font-weight: normal;
+}
+
+#ehxtzmbnuu .gt_font_bold {
+  font-weight: bold;
+}
+
+#ehxtzmbnuu .gt_font_italic {
+  font-style: italic;
+}
+
+#ehxtzmbnuu .gt_super {
+  font-size: 65%;
+}
+
+#ehxtzmbnuu .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ehxtzmbnuu .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ehxtzmbnuu .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ehxtzmbnuu .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ehxtzmbnuu .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ehxtzmbnuu .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ehxtzmbnuu .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ehxtzmbnuu .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ehxtzmbnuu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1316,41 +1866,41 @@ Table&nbsp;2: Model comparison
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>lrt <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m1, m2, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M1 vs M2"</span>),</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m1, m3, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M1 vs M3"</span>),</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m3, m4, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M3 vs M4"</span>),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m4, m5, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M4 vs M5"</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Comparison, df, deviance, p.value)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>lrt <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">columns =</span> deviance, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_scientific</span>(<span class="at">columns =</span> p.value, <span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>lrt <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m1, m2, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M1 vs M2"</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m1, m3, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M1 vs M3"</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m3, m4, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M3 vs M4"</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(<span class="fu">anova</span>(m4, m5, <span class="at">test =</span> <span class="st">"Chisq"</span>)) <span class="sc">|&gt;</span> <span class="fu">slice</span>(<span class="dv">2</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Comparison =</span> <span class="st">"M4 vs M5"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Comparison, df, deviance, p.value)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>lrt <span class="sc">|&gt;</span> <span class="fu">gt</span>() <span class="sc">|&gt;</span> <span class="fu">fmt_number</span>(<span class="at">columns =</span> deviance, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_scientific</span>(<span class="at">columns =</span> p.value, <span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-lrt" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lrt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Likelihood-ratio tests for nested models
+Table&nbsp;4: Likelihood-ratio tests for nested models
 </figcaption>
 <div aria-describedby="tbl-lrt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="avcuiemhol" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#avcuiemhol table {
+<div id="hhcatmmdrs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hhcatmmdrs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#avcuiemhol thead, #avcuiemhol tbody, #avcuiemhol tfoot, #avcuiemhol tr, #avcuiemhol td, #avcuiemhol th {
+#hhcatmmdrs thead, #hhcatmmdrs tbody, #hhcatmmdrs tfoot, #hhcatmmdrs tr, #hhcatmmdrs td, #hhcatmmdrs th {
   border-style: none;
 }
 
-#avcuiemhol p {
+#hhcatmmdrs p {
   margin: 0;
   padding: 0;
 }
 
-#avcuiemhol .gt_table {
+#hhcatmmdrs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1376,12 +1926,12 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-left-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_caption {
+#hhcatmmdrs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#avcuiemhol .gt_title {
+#hhcatmmdrs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1393,7 +1943,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-bottom-width: 0;
 }
 
-#avcuiemhol .gt_subtitle {
+#hhcatmmdrs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1405,7 +1955,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-top-width: 0;
 }
 
-#avcuiemhol .gt_heading {
+#hhcatmmdrs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1417,13 +1967,13 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-right-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_bottom_border {
+#hhcatmmdrs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_col_headings {
+#hhcatmmdrs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1438,7 +1988,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-right-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_col_heading {
+#hhcatmmdrs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1458,7 +2008,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   overflow-x: hidden;
 }
 
-#avcuiemhol .gt_column_spanner_outer {
+#hhcatmmdrs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1470,15 +2020,15 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 4px;
 }
 
-#avcuiemhol .gt_column_spanner_outer:first-child {
+#hhcatmmdrs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#avcuiemhol .gt_column_spanner_outer:last-child {
+#hhcatmmdrs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#avcuiemhol .gt_column_spanner {
+#hhcatmmdrs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1490,11 +2040,11 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   width: 100%;
 }
 
-#avcuiemhol .gt_spanner_row {
+#hhcatmmdrs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#avcuiemhol .gt_group_heading {
+#hhcatmmdrs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1520,7 +2070,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   text-align: left;
 }
 
-#avcuiemhol .gt_empty_group_heading {
+#hhcatmmdrs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1535,15 +2085,15 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   vertical-align: middle;
 }
 
-#avcuiemhol .gt_from_md > :first-child {
+#hhcatmmdrs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#avcuiemhol .gt_from_md > :last-child {
+#hhcatmmdrs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#avcuiemhol .gt_row {
+#hhcatmmdrs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1562,7 +2112,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   overflow-x: hidden;
 }
 
-#avcuiemhol .gt_stub {
+#hhcatmmdrs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1575,7 +2125,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 5px;
 }
 
-#avcuiemhol .gt_stub_row_group {
+#hhcatmmdrs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1589,15 +2139,15 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   vertical-align: top;
 }
 
-#avcuiemhol .gt_row_group_first td {
+#hhcatmmdrs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#avcuiemhol .gt_row_group_first th {
+#hhcatmmdrs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#avcuiemhol .gt_summary_row {
+#hhcatmmdrs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1607,16 +2157,16 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 5px;
 }
 
-#avcuiemhol .gt_first_summary_row {
+#hhcatmmdrs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_first_summary_row.thick {
+#hhcatmmdrs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#avcuiemhol .gt_last_summary_row {
+#hhcatmmdrs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1626,7 +2176,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-bottom-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_grand_summary_row {
+#hhcatmmdrs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1636,7 +2186,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 5px;
 }
 
-#avcuiemhol .gt_first_grand_summary_row {
+#hhcatmmdrs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1646,7 +2196,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-top-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_last_grand_summary_row_top {
+#hhcatmmdrs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1656,11 +2206,11 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-bottom-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_striped {
+#hhcatmmdrs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#avcuiemhol .gt_table_body {
+#hhcatmmdrs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1669,7 +2219,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-bottom-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_footnotes {
+#hhcatmmdrs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1683,7 +2233,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-right-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_footnote {
+#hhcatmmdrs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1692,7 +2242,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 5px;
 }
 
-#avcuiemhol .gt_sourcenotes {
+#hhcatmmdrs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1706,7 +2256,7 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   border-right-color: #D3D3D3;
 }
 
-#avcuiemhol .gt_sourcenote {
+#hhcatmmdrs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1714,72 +2264,72 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
   padding-right: 5px;
 }
 
-#avcuiemhol .gt_left {
+#hhcatmmdrs .gt_left {
   text-align: left;
 }
 
-#avcuiemhol .gt_center {
+#hhcatmmdrs .gt_center {
   text-align: center;
 }
 
-#avcuiemhol .gt_right {
+#hhcatmmdrs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#avcuiemhol .gt_font_normal {
+#hhcatmmdrs .gt_font_normal {
   font-weight: normal;
 }
 
-#avcuiemhol .gt_font_bold {
+#hhcatmmdrs .gt_font_bold {
   font-weight: bold;
 }
 
-#avcuiemhol .gt_font_italic {
+#hhcatmmdrs .gt_font_italic {
   font-style: italic;
 }
 
-#avcuiemhol .gt_super {
+#hhcatmmdrs .gt_super {
   font-size: 65%;
 }
 
-#avcuiemhol .gt_footnote_marks {
+#hhcatmmdrs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#avcuiemhol .gt_asterisk {
+#hhcatmmdrs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#avcuiemhol .gt_indent_1 {
+#hhcatmmdrs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#avcuiemhol .gt_indent_2 {
+#hhcatmmdrs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#avcuiemhol .gt_indent_3 {
+#hhcatmmdrs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#avcuiemhol .gt_indent_4 {
+#hhcatmmdrs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#avcuiemhol .gt_indent_5 {
+#hhcatmmdrs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#avcuiemhol .katex-display {
+#hhcatmmdrs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#avcuiemhol div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hhcatmmdrs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1830,36 +2380,36 @@ Table&nbsp;3: Likelihood-ratio tests for nested models
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m5, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(estimate, conf.low, conf.high), <span class="at">decimals =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_scientific</span>(<span class="at">columns =</span> p.value, <span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(m5, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(term, estimate, conf.low, conf.high, p.value) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(estimate, conf.low, conf.high), <span class="at">decimals =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_scientific</span>(<span class="at">columns =</span> p.value, <span class="at">decimals =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-params" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: Odds ratios from the final model (M5)
+Table&nbsp;5: Odds ratios from the final model (M5)
 </figcaption>
 <div aria-describedby="tbl-params-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="grbhqbvglf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#grbhqbvglf table {
+<div id="wxotlqamox" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wxotlqamox table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#grbhqbvglf thead, #grbhqbvglf tbody, #grbhqbvglf tfoot, #grbhqbvglf tr, #grbhqbvglf td, #grbhqbvglf th {
+#wxotlqamox thead, #wxotlqamox tbody, #wxotlqamox tfoot, #wxotlqamox tr, #wxotlqamox td, #wxotlqamox th {
   border-style: none;
 }
 
-#grbhqbvglf p {
+#wxotlqamox p {
   margin: 0;
   padding: 0;
 }
 
-#grbhqbvglf .gt_table {
+#wxotlqamox .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1885,12 +2435,12 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-left-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_caption {
+#wxotlqamox .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#grbhqbvglf .gt_title {
+#wxotlqamox .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1902,7 +2452,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-bottom-width: 0;
 }
 
-#grbhqbvglf .gt_subtitle {
+#wxotlqamox .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1914,7 +2464,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-top-width: 0;
 }
 
-#grbhqbvglf .gt_heading {
+#wxotlqamox .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1926,13 +2476,13 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-right-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_bottom_border {
+#wxotlqamox .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_col_headings {
+#wxotlqamox .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1947,7 +2497,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-right-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_col_heading {
+#wxotlqamox .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1967,7 +2517,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   overflow-x: hidden;
 }
 
-#grbhqbvglf .gt_column_spanner_outer {
+#wxotlqamox .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1979,15 +2529,15 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 4px;
 }
 
-#grbhqbvglf .gt_column_spanner_outer:first-child {
+#wxotlqamox .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#grbhqbvglf .gt_column_spanner_outer:last-child {
+#wxotlqamox .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#grbhqbvglf .gt_column_spanner {
+#wxotlqamox .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1999,11 +2549,11 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   width: 100%;
 }
 
-#grbhqbvglf .gt_spanner_row {
+#wxotlqamox .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#grbhqbvglf .gt_group_heading {
+#wxotlqamox .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2029,7 +2579,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   text-align: left;
 }
 
-#grbhqbvglf .gt_empty_group_heading {
+#wxotlqamox .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2044,15 +2594,15 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   vertical-align: middle;
 }
 
-#grbhqbvglf .gt_from_md > :first-child {
+#wxotlqamox .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#grbhqbvglf .gt_from_md > :last-child {
+#wxotlqamox .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#grbhqbvglf .gt_row {
+#wxotlqamox .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2071,7 +2621,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   overflow-x: hidden;
 }
 
-#grbhqbvglf .gt_stub {
+#wxotlqamox .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2084,7 +2634,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 5px;
 }
 
-#grbhqbvglf .gt_stub_row_group {
+#wxotlqamox .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2098,15 +2648,15 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   vertical-align: top;
 }
 
-#grbhqbvglf .gt_row_group_first td {
+#wxotlqamox .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#grbhqbvglf .gt_row_group_first th {
+#wxotlqamox .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#grbhqbvglf .gt_summary_row {
+#wxotlqamox .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2116,16 +2666,16 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 5px;
 }
 
-#grbhqbvglf .gt_first_summary_row {
+#wxotlqamox .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_first_summary_row.thick {
+#wxotlqamox .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#grbhqbvglf .gt_last_summary_row {
+#wxotlqamox .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2135,7 +2685,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-bottom-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_grand_summary_row {
+#wxotlqamox .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2145,7 +2695,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 5px;
 }
 
-#grbhqbvglf .gt_first_grand_summary_row {
+#wxotlqamox .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2155,7 +2705,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-top-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_last_grand_summary_row_top {
+#wxotlqamox .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2165,11 +2715,11 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-bottom-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_striped {
+#wxotlqamox .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#grbhqbvglf .gt_table_body {
+#wxotlqamox .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2178,7 +2728,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-bottom-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_footnotes {
+#wxotlqamox .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2192,7 +2742,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-right-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_footnote {
+#wxotlqamox .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2201,7 +2751,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 5px;
 }
 
-#grbhqbvglf .gt_sourcenotes {
+#wxotlqamox .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2215,7 +2765,7 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   border-right-color: #D3D3D3;
 }
 
-#grbhqbvglf .gt_sourcenote {
+#wxotlqamox .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2223,72 +2773,72 @@ Table&nbsp;4: Odds ratios from the final model (M5)
   padding-right: 5px;
 }
 
-#grbhqbvglf .gt_left {
+#wxotlqamox .gt_left {
   text-align: left;
 }
 
-#grbhqbvglf .gt_center {
+#wxotlqamox .gt_center {
   text-align: center;
 }
 
-#grbhqbvglf .gt_right {
+#wxotlqamox .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#grbhqbvglf .gt_font_normal {
+#wxotlqamox .gt_font_normal {
   font-weight: normal;
 }
 
-#grbhqbvglf .gt_font_bold {
+#wxotlqamox .gt_font_bold {
   font-weight: bold;
 }
 
-#grbhqbvglf .gt_font_italic {
+#wxotlqamox .gt_font_italic {
   font-style: italic;
 }
 
-#grbhqbvglf .gt_super {
+#wxotlqamox .gt_super {
   font-size: 65%;
 }
 
-#grbhqbvglf .gt_footnote_marks {
+#wxotlqamox .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#grbhqbvglf .gt_asterisk {
+#wxotlqamox .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#grbhqbvglf .gt_indent_1 {
+#wxotlqamox .gt_indent_1 {
   text-indent: 5px;
 }
 
-#grbhqbvglf .gt_indent_2 {
+#wxotlqamox .gt_indent_2 {
   text-indent: 10px;
 }
 
-#grbhqbvglf .gt_indent_3 {
+#wxotlqamox .gt_indent_3 {
   text-indent: 15px;
 }
 
-#grbhqbvglf .gt_indent_4 {
+#wxotlqamox .gt_indent_4 {
   text-indent: 20px;
 }
 
-#grbhqbvglf .gt_indent_5 {
+#wxotlqamox .gt_indent_5 {
   text-indent: 25px;
 }
 
-#grbhqbvglf .katex-display {
+#wxotlqamox .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#grbhqbvglf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wxotlqamox div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2365,45 +2915,45 @@ Table&nbsp;4: Odds ratios from the final model (M5)
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>auc_m5 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">auc</span>(<span class="fu">roc</span>(model_data<span class="sc">$</span>orphan, <span class="fu">fitted</span>(m5), <span class="at">quiet =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>max_cook <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">cooks.distance</span>(m5))</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>vif_m5 <span class="ot">&lt;-</span> <span class="fu">check_collinearity</span>(m5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>auc_m5 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">auc</span>(<span class="fu">roc</span>(model_data<span class="sc">$</span>orphan, <span class="fu">fitted</span>(m5), <span class="at">quiet =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>max_cook <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">cooks.distance</span>(m5))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>vif_m5 <span class="ot">&lt;-</span> <span class="fu">check_collinearity</span>(m5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p =</span> <span class="fu">fitted</span>(m5), <span class="at">bin =</span> <span class="fu">ntile</span>(p, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(bin) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Predicted =</span> <span class="fu">mean</span>(p), <span class="at">Observed =</span> <span class="fu">mean</span>(orphan)) <span class="sc">|&gt;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(Predicted, Observed), <span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>model_data <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p =</span> <span class="fu">fitted</span>(m5), <span class="at">bin =</span> <span class="fu">ntile</span>(p, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(bin) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Predicted =</span> <span class="fu">mean</span>(p), <span class="at">Observed =</span> <span class="fu">mean</span>(orphan)) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> <span class="fu">c</span>(Predicted, Observed), <span class="at">decimals =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-calib" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calib-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probability
+Table&nbsp;6: Predicted and observed orphan rates by decile of fitted probability
 </figcaption>
 <div aria-describedby="tbl-calib-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gbirazzxos" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gbirazzxos table {
+<div id="emnotmbmrg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#emnotmbmrg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gbirazzxos thead, #gbirazzxos tbody, #gbirazzxos tfoot, #gbirazzxos tr, #gbirazzxos td, #gbirazzxos th {
+#emnotmbmrg thead, #emnotmbmrg tbody, #emnotmbmrg tfoot, #emnotmbmrg tr, #emnotmbmrg td, #emnotmbmrg th {
   border-style: none;
 }
 
-#gbirazzxos p {
+#emnotmbmrg p {
   margin: 0;
   padding: 0;
 }
 
-#gbirazzxos .gt_table {
+#emnotmbmrg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2429,12 +2979,12 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-left-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_caption {
+#emnotmbmrg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gbirazzxos .gt_title {
+#emnotmbmrg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2446,7 +2996,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-bottom-width: 0;
 }
 
-#gbirazzxos .gt_subtitle {
+#emnotmbmrg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2458,7 +3008,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-top-width: 0;
 }
 
-#gbirazzxos .gt_heading {
+#emnotmbmrg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2470,13 +3020,13 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-right-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_bottom_border {
+#emnotmbmrg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_col_headings {
+#emnotmbmrg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2491,7 +3041,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-right-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_col_heading {
+#emnotmbmrg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2511,7 +3061,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   overflow-x: hidden;
 }
 
-#gbirazzxos .gt_column_spanner_outer {
+#emnotmbmrg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2523,15 +3073,15 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 4px;
 }
 
-#gbirazzxos .gt_column_spanner_outer:first-child {
+#emnotmbmrg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gbirazzxos .gt_column_spanner_outer:last-child {
+#emnotmbmrg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gbirazzxos .gt_column_spanner {
+#emnotmbmrg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2543,11 +3093,11 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   width: 100%;
 }
 
-#gbirazzxos .gt_spanner_row {
+#emnotmbmrg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gbirazzxos .gt_group_heading {
+#emnotmbmrg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2573,7 +3123,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   text-align: left;
 }
 
-#gbirazzxos .gt_empty_group_heading {
+#emnotmbmrg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2588,15 +3138,15 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   vertical-align: middle;
 }
 
-#gbirazzxos .gt_from_md > :first-child {
+#emnotmbmrg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gbirazzxos .gt_from_md > :last-child {
+#emnotmbmrg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gbirazzxos .gt_row {
+#emnotmbmrg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2615,7 +3165,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   overflow-x: hidden;
 }
 
-#gbirazzxos .gt_stub {
+#emnotmbmrg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2628,7 +3178,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 5px;
 }
 
-#gbirazzxos .gt_stub_row_group {
+#emnotmbmrg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2642,15 +3192,15 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   vertical-align: top;
 }
 
-#gbirazzxos .gt_row_group_first td {
+#emnotmbmrg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gbirazzxos .gt_row_group_first th {
+#emnotmbmrg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gbirazzxos .gt_summary_row {
+#emnotmbmrg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2660,16 +3210,16 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 5px;
 }
 
-#gbirazzxos .gt_first_summary_row {
+#emnotmbmrg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_first_summary_row.thick {
+#emnotmbmrg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gbirazzxos .gt_last_summary_row {
+#emnotmbmrg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2679,7 +3229,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-bottom-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_grand_summary_row {
+#emnotmbmrg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2689,7 +3239,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 5px;
 }
 
-#gbirazzxos .gt_first_grand_summary_row {
+#emnotmbmrg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2699,7 +3249,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-top-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_last_grand_summary_row_top {
+#emnotmbmrg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2709,11 +3259,11 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-bottom-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_striped {
+#emnotmbmrg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gbirazzxos .gt_table_body {
+#emnotmbmrg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2722,7 +3272,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-bottom-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_footnotes {
+#emnotmbmrg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2736,7 +3286,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-right-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_footnote {
+#emnotmbmrg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2745,7 +3295,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 5px;
 }
 
-#gbirazzxos .gt_sourcenotes {
+#emnotmbmrg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2759,7 +3309,7 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   border-right-color: #D3D3D3;
 }
 
-#gbirazzxos .gt_sourcenote {
+#emnotmbmrg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2767,72 +3317,72 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
   padding-right: 5px;
 }
 
-#gbirazzxos .gt_left {
+#emnotmbmrg .gt_left {
   text-align: left;
 }
 
-#gbirazzxos .gt_center {
+#emnotmbmrg .gt_center {
   text-align: center;
 }
 
-#gbirazzxos .gt_right {
+#emnotmbmrg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gbirazzxos .gt_font_normal {
+#emnotmbmrg .gt_font_normal {
   font-weight: normal;
 }
 
-#gbirazzxos .gt_font_bold {
+#emnotmbmrg .gt_font_bold {
   font-weight: bold;
 }
 
-#gbirazzxos .gt_font_italic {
+#emnotmbmrg .gt_font_italic {
   font-style: italic;
 }
 
-#gbirazzxos .gt_super {
+#emnotmbmrg .gt_super {
   font-size: 65%;
 }
 
-#gbirazzxos .gt_footnote_marks {
+#emnotmbmrg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gbirazzxos .gt_asterisk {
+#emnotmbmrg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gbirazzxos .gt_indent_1 {
+#emnotmbmrg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gbirazzxos .gt_indent_2 {
+#emnotmbmrg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gbirazzxos .gt_indent_3 {
+#emnotmbmrg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gbirazzxos .gt_indent_4 {
+#emnotmbmrg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gbirazzxos .gt_indent_5 {
+#emnotmbmrg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gbirazzxos .katex-display {
+#emnotmbmrg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gbirazzxos div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#emnotmbmrg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2908,35 +3458,35 @@ Table&nbsp;5: Predicted and observed orphan rates by decile of fitted probabilit
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(vif_m5) <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Term, VIF) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> VIF, <span class="at">decimals =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as.data.frame</span>(vif_m5) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Term, VIF) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> VIF, <span class="at">decimals =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="tbl-vif" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: Variance inflation factors for the final model
+Table&nbsp;7: Variance inflation factors for the final model
 </figcaption>
 <div aria-describedby="tbl-vif-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="akhkbdeccb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#akhkbdeccb table {
+<div id="ykzyjzzlfa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ykzyjzzlfa table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#akhkbdeccb thead, #akhkbdeccb tbody, #akhkbdeccb tfoot, #akhkbdeccb tr, #akhkbdeccb td, #akhkbdeccb th {
+#ykzyjzzlfa thead, #ykzyjzzlfa tbody, #ykzyjzzlfa tfoot, #ykzyjzzlfa tr, #ykzyjzzlfa td, #ykzyjzzlfa th {
   border-style: none;
 }
 
-#akhkbdeccb p {
+#ykzyjzzlfa p {
   margin: 0;
   padding: 0;
 }
 
-#akhkbdeccb .gt_table {
+#ykzyjzzlfa .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2962,12 +3512,12 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-left-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_caption {
+#ykzyjzzlfa .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#akhkbdeccb .gt_title {
+#ykzyjzzlfa .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2979,7 +3529,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-bottom-width: 0;
 }
 
-#akhkbdeccb .gt_subtitle {
+#ykzyjzzlfa .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2991,7 +3541,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-top-width: 0;
 }
 
-#akhkbdeccb .gt_heading {
+#ykzyjzzlfa .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3003,13 +3553,13 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-right-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_bottom_border {
+#ykzyjzzlfa .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_col_headings {
+#ykzyjzzlfa .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3024,7 +3574,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-right-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_col_heading {
+#ykzyjzzlfa .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3044,7 +3594,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   overflow-x: hidden;
 }
 
-#akhkbdeccb .gt_column_spanner_outer {
+#ykzyjzzlfa .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3056,15 +3606,15 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 4px;
 }
 
-#akhkbdeccb .gt_column_spanner_outer:first-child {
+#ykzyjzzlfa .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#akhkbdeccb .gt_column_spanner_outer:last-child {
+#ykzyjzzlfa .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#akhkbdeccb .gt_column_spanner {
+#ykzyjzzlfa .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3076,11 +3626,11 @@ Table&nbsp;6: Variance inflation factors for the final model
   width: 100%;
 }
 
-#akhkbdeccb .gt_spanner_row {
+#ykzyjzzlfa .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#akhkbdeccb .gt_group_heading {
+#ykzyjzzlfa .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3106,7 +3656,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   text-align: left;
 }
 
-#akhkbdeccb .gt_empty_group_heading {
+#ykzyjzzlfa .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3121,15 +3671,15 @@ Table&nbsp;6: Variance inflation factors for the final model
   vertical-align: middle;
 }
 
-#akhkbdeccb .gt_from_md > :first-child {
+#ykzyjzzlfa .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#akhkbdeccb .gt_from_md > :last-child {
+#ykzyjzzlfa .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#akhkbdeccb .gt_row {
+#ykzyjzzlfa .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3148,7 +3698,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   overflow-x: hidden;
 }
 
-#akhkbdeccb .gt_stub {
+#ykzyjzzlfa .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3161,7 +3711,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 5px;
 }
 
-#akhkbdeccb .gt_stub_row_group {
+#ykzyjzzlfa .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3175,15 +3725,15 @@ Table&nbsp;6: Variance inflation factors for the final model
   vertical-align: top;
 }
 
-#akhkbdeccb .gt_row_group_first td {
+#ykzyjzzlfa .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#akhkbdeccb .gt_row_group_first th {
+#ykzyjzzlfa .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#akhkbdeccb .gt_summary_row {
+#ykzyjzzlfa .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3193,16 +3743,16 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 5px;
 }
 
-#akhkbdeccb .gt_first_summary_row {
+#ykzyjzzlfa .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_first_summary_row.thick {
+#ykzyjzzlfa .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#akhkbdeccb .gt_last_summary_row {
+#ykzyjzzlfa .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3212,7 +3762,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-bottom-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_grand_summary_row {
+#ykzyjzzlfa .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3222,7 +3772,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 5px;
 }
 
-#akhkbdeccb .gt_first_grand_summary_row {
+#ykzyjzzlfa .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3232,7 +3782,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-top-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_last_grand_summary_row_top {
+#ykzyjzzlfa .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3242,11 +3792,11 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-bottom-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_striped {
+#ykzyjzzlfa .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#akhkbdeccb .gt_table_body {
+#ykzyjzzlfa .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3255,7 +3805,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-bottom-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_footnotes {
+#ykzyjzzlfa .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3269,7 +3819,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-right-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_footnote {
+#ykzyjzzlfa .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3278,7 +3828,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 5px;
 }
 
-#akhkbdeccb .gt_sourcenotes {
+#ykzyjzzlfa .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3292,7 +3842,7 @@ Table&nbsp;6: Variance inflation factors for the final model
   border-right-color: #D3D3D3;
 }
 
-#akhkbdeccb .gt_sourcenote {
+#ykzyjzzlfa .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3300,72 +3850,72 @@ Table&nbsp;6: Variance inflation factors for the final model
   padding-right: 5px;
 }
 
-#akhkbdeccb .gt_left {
+#ykzyjzzlfa .gt_left {
   text-align: left;
 }
 
-#akhkbdeccb .gt_center {
+#ykzyjzzlfa .gt_center {
   text-align: center;
 }
 
-#akhkbdeccb .gt_right {
+#ykzyjzzlfa .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#akhkbdeccb .gt_font_normal {
+#ykzyjzzlfa .gt_font_normal {
   font-weight: normal;
 }
 
-#akhkbdeccb .gt_font_bold {
+#ykzyjzzlfa .gt_font_bold {
   font-weight: bold;
 }
 
-#akhkbdeccb .gt_font_italic {
+#ykzyjzzlfa .gt_font_italic {
   font-style: italic;
 }
 
-#akhkbdeccb .gt_super {
+#ykzyjzzlfa .gt_super {
   font-size: 65%;
 }
 
-#akhkbdeccb .gt_footnote_marks {
+#ykzyjzzlfa .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#akhkbdeccb .gt_asterisk {
+#ykzyjzzlfa .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#akhkbdeccb .gt_indent_1 {
+#ykzyjzzlfa .gt_indent_1 {
   text-indent: 5px;
 }
 
-#akhkbdeccb .gt_indent_2 {
+#ykzyjzzlfa .gt_indent_2 {
   text-indent: 10px;
 }
 
-#akhkbdeccb .gt_indent_3 {
+#ykzyjzzlfa .gt_indent_3 {
   text-indent: 15px;
 }
 
-#akhkbdeccb .gt_indent_4 {
+#ykzyjzzlfa .gt_indent_4 {
   text-indent: 20px;
 }
 
-#akhkbdeccb .gt_indent_5 {
+#ykzyjzzlfa .gt_indent_5 {
   text-indent: 25px;
 }
 
-#akhkbdeccb .katex-display {
+#ykzyjzzlfa .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#akhkbdeccb div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ykzyjzzlfa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3411,33 +3961,33 @@ Table&nbsp;6: Variance inflation factors for the final model
 </figure>
 </div>
 </div>
-<p>The final model included authorization year, its square, the three pathway indicators, and additional monitoring (<a href="#tbl-compare" class="quarto-xref">Table&nbsp;2</a>, <a href="#tbl-lrt" class="quarto-xref">Table&nbsp;3</a>). Adding the squared year term improved fit over the linear specification (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;3</a>). Accelerated assessment (OR 10.7 (95% CI 4.9 to 23.1)), exceptional circumstances (OR 9.5 (95% CI 4.4 to 21.2)), and conditional approval (OR 5.9 (95% CI 3.1 to 11.5)) were each associated with higher odds of orphan designation, as was additional monitoring (OR 3.0 (95% CI 1.9 to 4.8)) (<a href="#tbl-params" class="quarto-xref">Table&nbsp;4</a>). The model-implied probability rose over time, with the quadratic term placing its peak around 2019, although the pattern after the peak is uncertain (<a href="#fig-pred" class="quarto-xref">Figure&nbsp;1</a>).</p>
-<p>Diagnostics were acceptable. In-sample discrimination was good (AUC = 0.86), and predicted and observed rates were broadly close across deciles (<a href="#tbl-calib" class="quarto-xref">Table&nbsp;5</a>). The largest Cook’s distance was 0.066, so no single observation was unduly influential. Year and year² were correlated, as expected for a quadratic term (<a href="#tbl-vif" class="quarto-xref">Table&nbsp;6</a>).</p>
+<p>The final model included authorization year, its square, the three pathway indicators, and additional monitoring (<a href="#tbl-compare" class="quarto-xref">Table&nbsp;3</a>, <a href="#tbl-lrt" class="quarto-xref">Table&nbsp;4</a>). Adding the squared year term improved fit over the linear specification (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;4</a>). Accelerated assessment (OR 10.7 (95% CI 4.9 to 23.1)), exceptional circumstances (OR 9.5 (95% CI 4.4 to 21.2)), and conditional approval (OR 5.9 (95% CI 3.1 to 11.5)) were each associated with higher odds of orphan designation, as was additional monitoring (OR 3.0 (95% CI 1.9 to 4.8)) (<a href="#tbl-params" class="quarto-xref">Table&nbsp;5</a>). The model-implied probability rose over time, with the quadratic term placing its peak around 2019, although the pattern after the peak is uncertain (<a href="#fig-pred" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>Diagnostics were acceptable. In-sample discrimination was good (AUC = 0.86), and predicted and observed rates were broadly close across deciles (<a href="#tbl-calib" class="quarto-xref">Table&nbsp;6</a>). The largest Cook’s distance was 0.066, so no single observation was unduly influential. Year and year² were correlated, as expected for a quadratic term (<a href="#tbl-vif" class="quarto-xref">Table&nbsp;7</a>).</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>newd <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">year_c =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">15</span>, <span class="dv">13</span>, <span class="at">by =</span> <span class="dv">1</span>),</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">conditional_approval =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">exceptional_circumstances =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">accelerated_assessment =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">additional_monitoring =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>pr <span class="ot">&lt;-</span> <span class="fu">predict</span>(m5, <span class="at">newdata =</span> newd, <span class="at">type =</span> <span class="st">"link"</span>, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>newd <span class="ot">&lt;-</span> newd <span class="sc">|&gt;</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="dv">2010</span> <span class="sc">+</span> year_c, <span class="at">eta =</span> pr<span class="sc">$</span>fit, <span class="at">se =</span> pr<span class="sc">$</span>se.fit,</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">p =</span> <span class="fu">plogis</span>(eta), <span class="at">lo =</span> <span class="fu">plogis</span>(eta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se), <span class="at">hi =</span> <span class="fu">plogis</span>(eta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">monitoring =</span> <span class="fu">if_else</span>(additional_monitoring,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"Additional monitoring"</span>, <span class="st">"No additional monitoring"</span>))</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(newd, <span class="fu">aes</span>(year, p, <span class="at">colour =</span> monitoring, <span class="at">fill =</span> monitoring)) <span class="sc">+</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Authorization year"</span>, <span class="at">y =</span> <span class="st">"Predicted probability of orphan designation"</span>,</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>,</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Pathway flags held at FALSE. Bands show 95% confidence intervals."</span>) <span class="sc">+</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>newd <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">year_c =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">15</span>, <span class="dv">13</span>, <span class="at">by =</span> <span class="dv">1</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">conditional_approval =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">exceptional_circumstances =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">accelerated_assessment =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">additional_monitoring =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>pr <span class="ot">&lt;-</span> <span class="fu">predict</span>(m5, <span class="at">newdata =</span> newd, <span class="at">type =</span> <span class="st">"link"</span>, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>newd <span class="ot">&lt;-</span> newd <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="dv">2010</span> <span class="sc">+</span> year_c, <span class="at">eta =</span> pr<span class="sc">$</span>fit, <span class="at">se =</span> pr<span class="sc">$</span>se.fit,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">p =</span> <span class="fu">plogis</span>(eta), <span class="at">lo =</span> <span class="fu">plogis</span>(eta <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se), <span class="at">hi =</span> <span class="fu">plogis</span>(eta <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se),</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>         <span class="at">monitoring =</span> <span class="fu">if_else</span>(additional_monitoring,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"Additional monitoring"</span>, <span class="st">"No additional monitoring"</span>))</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(newd, <span class="fu">aes</span>(year, p, <span class="at">colour =</span> monitoring, <span class="at">fill =</span> monitoring)) <span class="sc">+</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lo, <span class="at">ymax =</span> hi), <span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Authorization year"</span>, <span class="at">y =</span> <span class="st">"Predicted probability of orphan designation"</span>,</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">colour =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="cn">NULL</span>,</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Pathway flags held at FALSE. Bands show 95% confidence intervals."</span>) <span class="sc">+</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-pred" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -3455,7 +4005,7 @@ Figure&nbsp;1: Predicted probability of orphan designation by authorization year
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<p>This analysis asked whether orphan designation among EMA-authorized human medicines changed over time and whether it was associated with regulatory pathway. Orphan designation was more common for medicines authorized through accelerated assessment, exceptional circumstances, or conditional approval, and for medicines under additional monitoring (<a href="#tbl-params" class="quarto-xref">Table&nbsp;4</a>). The quadratic year term fit better than a linear trend (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;3</a>). It placed the model-implied peak around 2019, but the pattern after that peak is uncertain and should not be read as a firm decline (<a href="#fig-pred" class="quarto-xref">Figure&nbsp;1</a>).</p>
+<p>This analysis asked whether orphan designation among EMA-authorized human medicines changed over time and whether it was associated with regulatory pathway. Orphan designation was more common for medicines authorized through accelerated assessment, exceptional circumstances, or conditional approval, and for medicines under additional monitoring (<a href="#tbl-params" class="quarto-xref">Table&nbsp;5</a>). The quadratic year term fit better than a linear trend (<a href="#tbl-lrt" class="quarto-xref">Table&nbsp;4</a>). It placed the model-implied peak around 2019, but the pattern after that peak is uncertain and should not be read as a firm decline (<a href="#fig-pred" class="quarto-xref">Figure&nbsp;1</a>).</p>
 <p>It is important to note that these results are associations, not causal effects. The pathway indicators may reflect features of the products themselves, such as rare conditions with limited evidence. They are unlikely to be independent drivers of orphan status. The confidence intervals for several odds ratios are wide, especially for the less common pathways, so the size of each association is not precise.</p>
 <p>There are several limitations that apply. The data cover only EMA human-medicine records, so the findings may not generalize to other regulators. Generic and biosimilar status were left out of the model because of complete separation, and therapeutic area was left out because of missing values. Omitting these variables could leave confounding unaccounted for. Year and year² were correlated (VIFs near 9), which is expected for a quadratic term and makes their individual coefficients harder to interpret than the fitted curve. Finally, the model discriminated well (AUC = 0.86), but that was measured on the same data used to fit it, so it is likely optimistic. Future work could add therapeutic area after cleaning it and validate the model on held-out records.</p>
 </section>
